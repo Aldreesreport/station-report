@@ -252,6 +252,8 @@ html[dir="ltr"] .opt input:checked+span::before{margin-left:0;margin-right:6px}
   .footer-quality-label{font-size:7pt!important;letter-spacing:1.4mm!important;color:#607787!important}
   .footer-credit-name{font-size:9pt!important;letter-spacing:1mm!important;line-height:1.4!important;color:#173f5f!important}
 }
+/* Hide the developer name in printed/PDF reports only; keep it on the webpage. */
+@media print{.footer-credit-name{display:none!important}}
 </style>
 </head>
 <body>
