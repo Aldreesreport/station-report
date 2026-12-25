@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تقرير زيارة محطة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#0d87c8;--blue2:#29b6e6;--navy:#173f5f;--bg:#f3f8fb;--line:#d8e8f1;--text:#173f5f;--muted:#6c8190}
 *{box-sizing:border-box}
@@ -254,6 +256,32 @@ html[dir="ltr"] .opt input:checked+span::before{margin-left:0;margin-right:6px}
 }
 /* Hide the developer name in printed/PDF reports only; keep it on the webpage. */
 @media print{.footer-credit-name{display:none!important}}
+
+/* Fonts and notes */
+body,input,textarea,button,html[dir="ltr"] body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+html[dir="ltr"] body,html[dir="ltr"] input,html[dir="ltr"] textarea,html[dir="ltr"] button{font-family:"Inter","Segoe UI",Arial,sans-serif}
+.item-name{font-weight:600;font-size:16px}
+.note-label{margin:14px 0 6px;color:var(--muted);font-weight:600}
+textarea.note{display:block;width:100%;margin-top:0;min-height:150px;font-size:17px;line-height:2;padding:14px 16px;overflow:hidden;color:#24495f;background:#fff;border:1.5px solid #d5e3ec;border-radius:14px}
+textarea.note::placeholder{color:#9aaebb;font-size:15px}
+textarea.note:focus{outline:0;border-color:#6bb8dc;box-shadow:0 0 0 4px rgba(13,135,200,.10)}
+@media screen{
+  .wrap{max-width:1200px}
+  .note-label{margin:18px 0 8px;font-size:14px}
+}
+@media screen and (max-width:650px){
+  .card{margin-left:4px;margin-right:4px;padding:8px}
+  .item{padding:12px 10px}
+  textarea.note{min-height:160px;padding:12px;font-size:17px}
+}
+.print-note{display:none}
+@media print{
+  html[dir] body,html[dir] input,html[dir] .print-note{font-family:"IBM Plex Sans Arabic","Inter",Tahoma,Arial,sans-serif!important}
+  .note-label{margin:2mm 0 1mm!important}
+  textarea.note.filled{display:none!important}
+  textarea.note.filled+.print-note{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border:0.3mm solid #b8cbd6;border-radius:1.5mm;padding:2mm;font-size:9.5pt;line-height:1.6}
+  textarea.note:placeholder-shown::placeholder{color:transparent}
+}
 </style>
 </head>
 <body>
@@ -348,11 +376,11 @@ const groups = [
 ["رؤية المحطة من الخارج جيدة أو محجوبة الرؤية","واضحة","غير واضحة"],
 ["التأكد من سلامة وعمل لوحات الأسعار (التوتم)","تم","لم يتم"],
 ["التأكد من سلامة لوحات الدخول والخروج","تم","لم يتم"],
-["التأكد من أرضيات المحطة بشكل كامل معا التخطيط من المدخل إلى المخرج","تم","لم يتم"],,
+["التأكد من أرضيات المحطة بشكل كامل مع التخطيط من المدخل إلى المخرج","تم","لم يتم"],
 ["التأكد من سلامة ونظافة المظلة","تم","لم يتم"],
 ["التأكد من تواجد العدد الكافي من العمال","تم","لم يتم"],
 ["التأكد من المظهر العام للعمال والتأكد من حسن المظهر","تم","لم يتم"],
-["التأكد من سلامة ونظافة الطرمبات معا المسدسات وعملها بشكل جيد","تم","لم يتم"],
+["التأكد من سلامة ونظافة الطرمبات مع المسدسات وعملها بشكل جيد","تم","لم يتم"],
 ["التأكد من سلامة وعمل أجهزة قارئ واعي","تم","لم يتم"],
 ["التأكد من سلامة ونظافة أرضية منطقة التعبئة","تم","لم يتم"],
 ["التأكد من سلامة ونظافة جزر الطرمبات والمصدات","تم","لم يتم"],
@@ -388,7 +416,7 @@ const groups = [
 ]],
 
 ["المكتب والسكن والمرافق",[
-["التأكد من سلامة ونظافة مكتب المحطة بشكل كامل","تم","لم يتم"],,
+["التأكد من سلامة ونظافة مكتب المحطة بشكل كامل","تم","لم يتم"],
 ["التأكد من وجود صندوق الإسعافات الأولية معلق والتأكد من محتوياته","تم","لم يتم"],
 ["التأكد من وجود وسلامة (spill kit)","تم","لم يتم"],
 ["التأكد من سلامة ونظافة سكن المحطة مع دورة مياه السكن والمطبخ مع الإنارة","تم","لم يتم"],
@@ -401,7 +429,7 @@ const groups = [
 ["التأكد من وجود عهدة المحطة (أموال / أدوات)","تم","لم يتم"],
 ["التأكد من عدم وجود سيارات متوقفة لوقت طويل","تم","لم يتم"],
 ["التأكد من رفع طلبات الصيانة","تم","لم يتم"],
-["التأكد من اغلاق الطلبات الصيانة","تم","لم يتم"],
+["التأكد من إغلاق طلبات الصيانة","تم","لم يتم"],
 ["التأكد من رفع الحاويات (نباتات)","تم","لم يتم"],
 ["التأكد من سلامة ونظافة غرفة عدادات الكهرباء","تم","لم يتم"],
 ["التأكد من وجود وسلامة السجل البيئي","تم","لم يتم"],
@@ -422,7 +450,7 @@ const groups = [
 ]]
 
 ];
-const translations = {"تقرير زيارة محطة": "Station Visit Report", "نموذج الزيارة الميدانية ومتابعة تشغيل المحطة": "Field Visit and Station Operations Checklist", "شعار الدريس": "Aldrees Logo", "اسم المحطة *": "Station Name *", "اسم المحطة": "Station Name", "رقم المحطة *": "Station Number *", "رقم المحطة": "Station Number", "اسم المشرف *": "Supervisor Name *", "اسم المشرف": "Supervisor Name", "المدير المباشر *": "Direct Manager *", "اسم المدير المباشر": "Direct Manager", "التاريخ": "Date", "الوقت": "Time", "حفظ / طباعة PDF": "Save / Print PDF", "جاري تجهيز PDF...": "Preparing PDF...", "الملاحظة / الإجراء المتبع — اكتب بالتفصيل هنا...": "Notes / Action Taken — enter details here...", "تم": "Done", "لم يتم": "Not Done", "ساري": "Valid", "منتهي": "Expired", "موجود": "Available", "غير موجود": "Not Available", "واضحة": "Clear", "غير واضحة": "Not Clear", "متابعة مبيعات المحطة": "Station Sales", "مبيعات ": "Sales ", "الديزل": "Diesel", "رؤية المحطة من الخارج جيدة أو محجوبة الرؤية": "Station visibility from outside is clear or obstructed", "التأكد من سلامة وعمل لوحات الأسعار (التوتم)": "Check the condition and operation of price signs (totems)", "التأكد من سلامة لوحات الدخول والخروج": "Check the condition of entrance and exit signs", "التأكد من أرضيات المحطة بشكل كامل من المدخل إلى المخرج": "Check all station flooring from entrance to exit", "التأكد من تخطيط الأرضيات بشكل كامل مع موقف الناقلة": "Check all floor markings, including the tanker parking area", "التأكد من سلامة ونظافة أرصفة المحطة": "Check the condition and cleanliness of station sidewalks", "التأكد من سلامة ونظافة المظلة": "Check the condition and cleanliness of the canopy", "التأكد من تواجد العدد الكافي من العمال": "Ensure sufficient staff are present", "التأكد من المظهر العام للعمال والتأكد من حسن المظهر": "Check employees' general appearance and neatness", "التأكد من سلامة ونظافة الطرمبات وعملها بشكل جيد": "Check pump condition, cleanliness, and operation", "التأكد من سلامة مسدسات التعبئة وأغطيتها ونظافتها": "Check the condition and cleanliness of fuel nozzles and caps", "التأكد من سلامة وعمل أجهزة قارئ واعي": "Check the condition and operation of Waei readers", "التأكد من سلامة ونظافة أرضية منطقة التعبئة": "Check the cleanliness and condition of the fueling area floor", "التأكد من سلامة ونظافة جزر الطرمبات والمصدات": "Check the cleanliness and condition of pump islands and barriers", "التأكد من سلامة ونظافة كلادينج أعمدة المظلة": "Check the condition and cleanliness of canopy column cladding", "التأكد من وجود وسلامة اللوح الإرشادية ولوح الطوارئ": "Check the availability and condition of guidance and emergency signs", "التأكد من سلامة أجهزة نقاط البيع (أجهزة مدى)": "Check the condition of point-of-sale (Mada) devices", "التأكد من طابعات الفواتير": "Check receipt printers", "التأكد من سلامة ونظافة طاولات العرض والكراسي والكراسي الإضافية": "Check the condition and cleanliness of display tables and chairs", "التأكد من وجود بخاخات معروضة بشكل واضح": "Ensure spray products are clearly displayed", "التأكد من وجود طفايات الحريق بشكل كافي والتأكد من صلاحيتها وسهولة الوصول": "Ensure sufficient, valid, and accessible fire extinguishers are available", "التأكد من سلامة ونظافة براميل النفايات مع وجود أكياس": "Check waste bins are clean, in good condition, and fitted with bags", "التأكد من سلامة جوال المحطة": "Check the station mobile phone", "التأكد من سلامة ونظافة دورة المياه والتأكد من عمل الإنارة كاملة": "Check restroom cleanliness, condition, and lighting", "التأكد من سلامة ونظافة المسجد والتأكد من عمل الإنارة بشكل كامل والمكيفات": "Check mosque cleanliness, condition, lighting, and air conditioning", "التأكد من عمل المرافق بشكل كامل": "Ensure all facilities are fully operational", "التأكد من سلامة الكلايدينج وعدم وجود ملاحظات": "Check cladding condition and ensure there are no issues", "التأكد من عدم وجود تشوه بصري من لوح أو استيكرات على المرافق": "Ensure there is no visual pollution from signs or stickers on facilities", "التأكد من سلامة الزراعات وحسن مظهرها والتأكد من سلامة مؤقت الري": "Check landscaping appearance and irrigation timer condition", "التأكد من سلامة ونظافة الخزانات والأغطية والغطاسات وخلوها من التهريبات": "Check tank cleanliness, covers, submersible pumps, and leaks", "التأكد من سلامة أهواز التفريغ والتأكد أن مقاسها مناسب": "Check unloading hoses and ensure they are the correct size", "التأكد من سلامة حامل الأهواز": "Check the condition of hose supports", "التأكد من نظافة منطقة التفريغ": "Check unloading area cleanliness", "التأكد من وجود طفاية حريق بالقرب من الخزان": "Ensure a fire extinguisher is available near the tank", "التأكد من سلامة سلك التأريض": "Check the condition of the grounding cable", "التأكد من سلامة المقاس الإلكتروني  إن وجد": "Check the electronic measuring device, if available", "التأكد من سلامة المقاس اليدوي": "Check the manual measuring device", "التأكد من معرفة العمال بآلية التفريغ": "Ensure employees understand the unloading procedure", "متابعة آلية التفريغ": "Monitor the unloading procedure", "التأكد من سلامة ونظافة أرضية الارتدادات وخلوها من الملاحظات": "Check the condition and cleanliness of the containment area floor", "التأكد من عمل مضخة الحريق والتأكد من وجود مياه بخزان المضخة": "Check fire pump operation and water availability in its tank", "التأكد من سلامة ونظافة مكتب المحطة بشكل كامل": "Check the overall condition and cleanliness of the station office", "التأكد من سلامة ونظافة محتويات مكتب المحطة (المودم، صندوق واعي، إلخ...)": "Check the condition and cleanliness of office equipment (modem, Waei box, etc.)", "التأكد من وجود صندوق الإسعافات الأولية معلق والتأكد من محتوياته": "Ensure the first-aid kit is mounted and check its contents", "التأكد من وجود وسلامة (spill kit)": "Ensure the spill kit is available and in good condition", "التأكد من سلامة ونظافة سكن المحطة مع دورة مياه السكن والمطبخ مع الإنارة": "Check staff accommodation, restroom, kitchen, and lighting", "التأكد من سلامة ونظافة غرف العمال وسلامة الأدوات (مكيفات، أسرة، بطانيات، مخدات، شراشف)": "Check staff rooms and equipment (AC units, beds, blankets, pillows, and sheets)", "التأكد من فرش غرفة العمال أن يكون فرش مشمع": "Ensure staff rooms have vinyl flooring", "التأكد من طلبات العمال وتلبية احتياجهم": "Check employee requests and ensure their needs are met", "التأكد من سلامة الأبواب بكل المحطة لدورات المياه والسكن": "Check all station doors, including restrooms and accommodation", "التأكد من سلامة ونظافة الأسطح": "Check roof condition and cleanliness", "التأكد من عدم وجود أسلاك عشوائية": "Ensure there are no loose or exposed wires", "التأكد من إنارة المحطة بشكل كامل وإنارة المظلة والمرافق والتأكد من سلامة أعمدة الإنارة": "Check all station, canopy, and facility lighting and light poles", "التأكد من سلامة وعمل الكاميرات بشكل كامل": "Check the condition and operation of all cameras", "التأكد من وجود عهدة المحطة (أموال / أدوات)": "Check station custody items (cash / tools)", "التأكد من عدم وجود سيارات متوقفة لوقت طويل": "Ensure no vehicles are parked for extended periods", "التأكد من رفع طلبات الصيانة": "Ensure maintenance requests have been submitted", "التأكد من رفع الحاويات (نباتات)": "Ensure plant containers are properly maintained", "التأكد من سلامة ونظافة غرفة عدادات الكهرباء": "Check the condition and cleanliness of the electrical meter room", "التأكد من وجود وسلامة السجل البيئي": "Ensure the environmental register is available and in good condition", "تصريح بلدي": "Municipal Permit", "تصريح الدفاع المدني": "Civil Defense Permit", "تصريح الطاقة": "Energy Permit", "الشهادة الضريبية": "Tax Certificate", "شهادة تقييس": "Metrology Certificate", "شهادة امتثال المباني": "Building Compliance Certificate", "التصريح البيئي": "Environmental Permit", "السجل التجاري": "Commercial Registration", "التأكد من وجود رأيك يهمنا (الباركود)": "Ensure the 'Your Opinion Matters' QR code is available", "مراجعة يومية المحطة والتأكد من عمل العمال بشكل صحيح": "Review the station daily log and ensure employees are working correctly"};
+const translations = {"اكتب ملاحظتك هنا...":"Write your note here...", "التأكد من إغلاق طلبات الصيانة": "Ensure maintenance requests have been closed", "التأكد من أرضيات المحطة بشكل كامل مع التخطيط من المدخل إلى المخرج": "Check all station flooring and floor markings from entrance to exit", "التأكد من سلامة ونظافة الطرمبات مع المسدسات وعملها بشكل جيد": "Check the condition, cleanliness, and operation of pumps and nozzles", "المحطة والمظهر العام": "Station and General Appearance", "الخزانات ومنطقة التفريغ والسلامة": "Tanks, Unloading Area, and Safety", "المكتب والسكن والمرافق": "Office, Accommodation, and Facilities", "التراخيص والمتابعة": "Licenses and Follow-up", "الملاحظات / الإجراء المتبع": "Notes / Action Taken", "تقرير زيارة محطة": "Station Visit Report", "نموذج الزيارة الميدانية ومتابعة تشغيل المحطة": "Field Visit and Station Operations Checklist", "شعار الدريس": "Aldrees Logo", "اسم المحطة *": "Station Name *", "اسم المحطة": "Station Name", "رقم المحطة *": "Station Number *", "رقم المحطة": "Station Number", "اسم المشرف *": "Supervisor Name *", "اسم المشرف": "Supervisor Name", "المدير المباشر *": "Direct Manager *", "اسم المدير المباشر": "Direct Manager", "التاريخ": "Date", "الوقت": "Time", "حفظ / طباعة PDF": "Save / Print PDF", "جاري تجهيز PDF...": "Preparing PDF...", "الملاحظة / الإجراء المتبع — اكتب بالتفصيل هنا...": "Notes / Action Taken — enter details here...", "تم": "Done", "لم يتم": "Not Done", "ساري": "Valid", "منتهي": "Expired", "موجود": "Available", "غير موجود": "Not Available", "واضحة": "Clear", "غير واضحة": "Not Clear", "متابعة مبيعات المحطة": "Station Sales", "مبيعات ": "Sales ", "الديزل": "Diesel", "رؤية المحطة من الخارج جيدة أو محجوبة الرؤية": "Station visibility from outside is clear or obstructed", "التأكد من سلامة وعمل لوحات الأسعار (التوتم)": "Check the condition and operation of price signs (totems)", "التأكد من سلامة لوحات الدخول والخروج": "Check the condition of entrance and exit signs", "التأكد من أرضيات المحطة بشكل كامل من المدخل إلى المخرج": "Check all station flooring from entrance to exit", "التأكد من تخطيط الأرضيات بشكل كامل مع موقف الناقلة": "Check all floor markings, including the tanker parking area", "التأكد من سلامة ونظافة أرصفة المحطة": "Check the condition and cleanliness of station sidewalks", "التأكد من سلامة ونظافة المظلة": "Check the condition and cleanliness of the canopy", "التأكد من تواجد العدد الكافي من العمال": "Ensure sufficient staff are present", "التأكد من المظهر العام للعمال والتأكد من حسن المظهر": "Check employees' general appearance and neatness", "التأكد من سلامة ونظافة الطرمبات وعملها بشكل جيد": "Check pump condition, cleanliness, and operation", "التأكد من سلامة مسدسات التعبئة وأغطيتها ونظافتها": "Check the condition and cleanliness of fuel nozzles and caps", "التأكد من سلامة وعمل أجهزة قارئ واعي": "Check the condition and operation of Waei readers", "التأكد من سلامة ونظافة أرضية منطقة التعبئة": "Check the cleanliness and condition of the fueling area floor", "التأكد من سلامة ونظافة جزر الطرمبات والمصدات": "Check the cleanliness and condition of pump islands and barriers", "التأكد من سلامة ونظافة كلادينج أعمدة المظلة": "Check the condition and cleanliness of canopy column cladding", "التأكد من وجود وسلامة اللوح الإرشادية ولوح الطوارئ": "Check the availability and condition of guidance and emergency signs", "التأكد من سلامة أجهزة نقاط البيع (أجهزة مدى)": "Check the condition of point-of-sale (Mada) devices", "التأكد من طابعات الفواتير": "Check receipt printers", "التأكد من سلامة ونظافة طاولات العرض والكراسي والكراسي الإضافية": "Check the condition and cleanliness of display tables and chairs", "التأكد من وجود بخاخات معروضة بشكل واضح": "Ensure spray products are clearly displayed", "التأكد من وجود طفايات الحريق بشكل كافي والتأكد من صلاحيتها وسهولة الوصول": "Ensure sufficient, valid, and accessible fire extinguishers are available", "التأكد من سلامة ونظافة براميل النفايات مع وجود أكياس": "Check waste bins are clean, in good condition, and fitted with bags", "التأكد من سلامة جوال المحطة": "Check the station mobile phone", "التأكد من سلامة ونظافة دورة المياه والتأكد من عمل الإنارة كاملة": "Check restroom cleanliness, condition, and lighting", "التأكد من سلامة ونظافة المسجد والتأكد من عمل الإنارة بشكل كامل والمكيفات": "Check mosque cleanliness, condition, lighting, and air conditioning", "التأكد من عمل المرافق بشكل كامل": "Ensure all facilities are fully operational", "التأكد من سلامة الكلايدينج وعدم وجود ملاحظات": "Check cladding condition and ensure there are no issues", "التأكد من عدم وجود تشوه بصري من لوح أو استيكرات على المرافق": "Ensure there is no visual pollution from signs or stickers on facilities", "التأكد من سلامة الزراعات وحسن مظهرها والتأكد من سلامة مؤقت الري": "Check landscaping appearance and irrigation timer condition", "التأكد من سلامة ونظافة الخزانات والأغطية والغطاسات وخلوها من التهريبات": "Check tank cleanliness, covers, submersible pumps, and leaks", "التأكد من سلامة أهواز التفريغ والتأكد أن مقاسها مناسب": "Check unloading hoses and ensure they are the correct size", "التأكد من سلامة حامل الأهواز": "Check the condition of hose supports", "التأكد من نظافة منطقة التفريغ": "Check unloading area cleanliness", "التأكد من وجود طفاية حريق بالقرب من الخزان": "Ensure a fire extinguisher is available near the tank", "التأكد من سلامة سلك التأريض": "Check the condition of the grounding cable", "التأكد من سلامة المقاس الإلكتروني  إن وجد": "Check the electronic measuring device, if available", "التأكد من سلامة المقاس اليدوي": "Check the manual measuring device", "التأكد من معرفة العمال بآلية التفريغ": "Ensure employees understand the unloading procedure", "متابعة آلية التفريغ": "Monitor the unloading procedure", "التأكد من سلامة ونظافة أرضية الارتدادات وخلوها من الملاحظات": "Check the condition and cleanliness of the containment area floor", "التأكد من عمل مضخة الحريق والتأكد من وجود مياه بخزان المضخة": "Check fire pump operation and water availability in its tank", "التأكد من سلامة ونظافة مكتب المحطة بشكل كامل": "Check the overall condition and cleanliness of the station office", "التأكد من سلامة ونظافة محتويات مكتب المحطة (المودم، صندوق واعي، إلخ...)": "Check the condition and cleanliness of office equipment (modem, Waei box, etc.)", "التأكد من وجود صندوق الإسعافات الأولية معلق والتأكد من محتوياته": "Ensure the first-aid kit is mounted and check its contents", "التأكد من وجود وسلامة (spill kit)": "Ensure the spill kit is available and in good condition", "التأكد من سلامة ونظافة سكن المحطة مع دورة مياه السكن والمطبخ مع الإنارة": "Check staff accommodation, restroom, kitchen, and lighting", "التأكد من سلامة ونظافة غرف العمال وسلامة الأدوات (مكيفات، أسرة، بطانيات، مخدات، شراشف)": "Check staff rooms and equipment (AC units, beds, blankets, pillows, and sheets)", "التأكد من فرش غرفة العمال أن يكون فرش مشمع": "Ensure staff rooms have vinyl flooring", "التأكد من طلبات العمال وتلبية احتياجهم": "Check employee requests and ensure their needs are met", "التأكد من سلامة الأبواب بكل المحطة لدورات المياه والسكن": "Check all station doors, including restrooms and accommodation", "التأكد من سلامة ونظافة الأسطح": "Check roof condition and cleanliness", "التأكد من عدم وجود أسلاك عشوائية": "Ensure there are no loose or exposed wires", "التأكد من إنارة المحطة بشكل كامل وإنارة المظلة والمرافق والتأكد من سلامة أعمدة الإنارة": "Check all station, canopy, and facility lighting and light poles", "التأكد من سلامة وعمل الكاميرات بشكل كامل": "Check the condition and operation of all cameras", "التأكد من وجود عهدة المحطة (أموال / أدوات)": "Check station custody items (cash / tools)", "التأكد من عدم وجود سيارات متوقفة لوقت طويل": "Ensure no vehicles are parked for extended periods", "التأكد من رفع طلبات الصيانة": "Ensure maintenance requests have been submitted", "التأكد من رفع الحاويات (نباتات)": "Ensure plant containers are properly maintained", "التأكد من سلامة ونظافة غرفة عدادات الكهرباء": "Check the condition and cleanliness of the electrical meter room", "التأكد من وجود وسلامة السجل البيئي": "Ensure the environmental register is available and in good condition", "تصريح بلدي": "Municipal Permit", "تصريح الدفاع المدني": "Civil Defense Permit", "تصريح الطاقة": "Energy Permit", "الشهادة الضريبية": "Tax Certificate", "شهادة تقييس": "Metrology Certificate", "شهادة امتثال المباني": "Building Compliance Certificate", "التصريح البيئي": "Environmental Permit", "السجل التجاري": "Commercial Registration", "التأكد من وجود رأيك يهمنا (الباركود)": "Ensure the 'Your Opinion Matters' QR code is available", "مراجعة يومية المحطة والتأكد من عمل العمال بشكل صحيح": "Review the station daily log and ensure employees are working correctly"};
 let currentLanguage = "ar";
 function tr(value){ return currentLanguage === "en" ? (translations[value] || value) : value; }
 function applyLanguage(){
@@ -434,7 +462,7 @@ function applyLanguage(){
  document.querySelectorAll("[data-placeholder-ar]").forEach(el=>{el.placeholder=tr(el.getAttribute("data-placeholder-ar"));});
  document.querySelectorAll(".item-name").forEach(el=>{el.textContent=tr(el.dataset.arText||el.textContent);});
  document.querySelectorAll(".opt span").forEach(el=>{el.textContent=tr(el.dataset.arText||el.textContent);});
- document.querySelectorAll(".note").forEach(el=>{el.placeholder=tr("الملاحظة / الإجراء المتبع — اكتب بالتفصيل هنا...");});
+ document.querySelectorAll(".note").forEach(el=>{el.placeholder=tr("اكتب ملاحظتك هنا...");});
  document.querySelectorAll(".fuel-sale label").forEach(el=>{const key=el.dataset.arText;if(key)el.innerHTML=key.replace("مبيعات ",tr("مبيعات ")).replace("الديزل",tr("الديزل"));});
  const toggle=document.getElementById("languageToggle"); if(toggle)toggle.textContent=isEnglish?"العربية":"English";
  const print=document.getElementById("printBtn"); if(print)print.textContent=tr("حفظ / طباعة PDF");
@@ -448,6 +476,7 @@ function toggleLanguage(){
 }
 const root=document.getElementById("sections");
 groups.forEach((g,gi)=>{
+ const h=document.createElement("h2");h.className="section-title";h.dataset.i18n=g[0];h.textContent=g[0];root.appendChild(h);
  g[1].forEach((it,ii)=>{
   const d=document.createElement("div");d.className="item";
   const name="q"+gi+"_"+ii;
@@ -456,7 +485,7 @@ groups.forEach((g,gi)=>{
    <label class="opt"><input type="radio" name="${name}" value="${it[1]}"><span data-ar-text="${it[1]}">${tr(it[1])}</span></label>
    <label class="opt"><input type="radio" name="${name}" value="${it[2]}"><span data-ar-text="${it[2]}">${tr(it[2])}</span></label>
   </div>`}
-  ${it[0] === "متابعة مبيعات المحطة" ? "" : '<textarea class="note" placeholder="${tr("الملاحظة / الإجراء المتبع — اكتب بالتفصيل هنا...")}"></textarea>'}`;
+  ${it[0] === "متابعة مبيعات المحطة" ? "" : `<label class="note-label" for="${name}_note" data-i18n="الملاحظات / الإجراء المتبع">الملاحظات / الإجراء المتبع</label><textarea class="note" id="${name}_note" placeholder="اكتب ملاحظتك هنا..." data-note></textarea><div class="print-note" dir="auto"></div>`}`;
   root.appendChild(d);
   if(it[0] === "متابعة مبيعات المحطة") {
    const sales=document.createElement("div");
@@ -470,8 +499,9 @@ groups.forEach((g,gi)=>{
   }
  });
 });
+const visitStart = new Date();
 function setDateTime() {
-  const now = new Date();
+  const now = visitStart;
 
   const day = String(now.getDate()).padStart(2, "0");
   const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -489,6 +519,14 @@ function setDateTime() {
 
 setDateTime();
 applyLanguage();
+
+// تكبير خانة الملاحظات تلقائياً ونسخ النص كاملاً للطباعة
+document.querySelectorAll("textarea.note").forEach(t=>t.addEventListener("input",()=>{
+  t.value ? t.dir="auto" : t.removeAttribute("dir");
+  t.style.height="auto"; t.style.height=(t.scrollHeight+2)+"px";
+  t.classList.toggle("filled",t.value.trim()!=="");
+  t.nextElementSibling.textContent=t.value;
+}));
 </script>
 </body>
 </html>
