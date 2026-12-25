@@ -282,6 +282,11 @@ textarea.note:focus{outline:0;border-color:#6bb8dc;box-shadow:0 0 0 4px rgba(13,
   textarea.note.filled+.print-note{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border:0.3mm solid #b8cbd6;border-radius:1.5mm;padding:2mm;font-size:9.5pt;line-height:1.6}
   textarea.note:placeholder-shown::placeholder{color:transparent}
 }
+@media print{
+  textarea.note:not(.filled),textarea.note:not(.filled)+.print-note,.item textarea.note:not(.filled){display:none!important}
+  .item:not(:has(textarea.note.filled)) .note-label{display:none!important}
+  .item{padding:2.5mm 3mm!important}
+}
 </style>
 </head>
 <body>
@@ -476,7 +481,6 @@ function toggleLanguage(){
 }
 const root=document.getElementById("sections");
 groups.forEach((g,gi)=>{
- const h=document.createElement("h2");h.className="section-title";h.dataset.i18n=g[0];h.textContent=g[0];root.appendChild(h);
  g[1].forEach((it,ii)=>{
   const d=document.createElement("div");d.className="item";
   const name="q"+gi+"_"+ii;
